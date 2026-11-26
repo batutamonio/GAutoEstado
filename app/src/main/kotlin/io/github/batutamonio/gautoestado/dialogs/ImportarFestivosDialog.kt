@@ -2,6 +2,7 @@ package io.github.batutamonio.gautoestado.dialogs
 
 import androidx.appcompat.app.AlertDialog
 import io.github.batutamonio.gautoestado.R
+import io.github.batutamonio.gautoestado.activities.MainActivity
 import io.github.batutamonio.gautoestado.activities.SimpleActivity
 import io.github.batutamonio.gautoestado.databases.AppDatabase
 import io.github.batutamonio.gautoestado.databinding.DialogImportarBinding
@@ -9,6 +10,7 @@ import io.github.batutamonio.gautoestado.extensions.config
 import io.github.batutamonio.gautoestado.helpers.COMUNIDADES
 import io.github.batutamonio.gautoestado.helpers.FestivosApi
 import io.github.batutamonio.gautoestado.helpers.Planificador
+import io.github.batutamonio.gautoestado.helpers.URL_NAGER
 import io.github.batutamonio.gautoestado.models.Datos
 import io.github.batutamonio.gautoestado.models.Festivo
 import org.fossify.commons.dialogs.RadioGroupDialog
@@ -17,6 +19,7 @@ import org.fossify.commons.extensions.getAlertDialogBuilder
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
+import org.fossify.commons.extensions.launchViewIntent
 import org.fossify.commons.extensions.setupDialogStuff
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.underlineText
@@ -48,6 +51,14 @@ class ImportarFestivosDialog(
         }
         binding.importarAnioHolder.setOnClickListener { elegirAnio() }
         binding.importarTipoHolder.setOnClickListener { elegirTipo() }
+        binding.importarComunidadHolder.setOnClickListener {
+            MainActivity.elegirComunidad(activity) { descargar() }
+        }
+        binding.importarOrigen.setOnClickListener { activity.launchViewIntent(URL_NAGER) }
+        // Sin comunidad guardada se propone la primera de la lista (Madrid)
+        if (COMUNIDADES.none { it.first == activity.config.comunidad }) {
+            activity.config.comunidad = COMUNIDADES.first().first
+        }
         binding.importarTodo.underlineText()
         binding.importarTodo.setOnClickListener { seleccionarTodo() }
 
@@ -75,13 +86,16 @@ class ImportarFestivosDialog(
         val codigo = activity.config.comunidad
         val nombre = COMUNIDADES.firstOrNull { it.first == codigo }?.second ?: ""
         binding.importarAnio.text = anio.toString()
+        binding.importarComunidad.text = nombre
         binding.importarTipo.text = datos.tipo(tipoId)?.nombre ?: ""
+        festivos = emptyList()
         binding.importarLista.removeAllViews()
         binding.importarEstado.text = activity.getString(R.string.descargando_festivos, anio)
         binding.importarEstado.beVisibleIf(true)
         binding.importarTodo.beVisibleIf(false)
         dialogo?.getButton(AlertDialog.BUTTON_POSITIVE)?.isEnabled = false
         val anioPedido = anio
+        val codigoPedido = codigo
         ensureBackgroundThread {
             val resultado = try {
                 FestivosApi.descargar(anioPedido, codigo, nombre)
@@ -89,7 +103,8 @@ class ImportarFestivosDialog(
                 null
             }
             activity.runOnUiThread {
-                if (anioPedido != anio) return@runOnUiThread
+                // Si mientras tanto se ha cambiado el año o la comunidad, esta respuesta ya no vale
+                if (anioPedido != anio || codigoPedido != activity.config.comunidad) return@runOnUiThread
                 when {
                     resultado == null -> binding.importarEstado.text = activity.getString(R.string.error_descarga_festivos)
                     resultado.isEmpty() -> binding.importarEstado.text = activity.getString(R.string.sin_festivos_anio, anioPedido)

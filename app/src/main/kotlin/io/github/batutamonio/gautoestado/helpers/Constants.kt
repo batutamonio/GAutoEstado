@@ -46,3 +46,5 @@ val COMUNIDADES = listOf(
     "CE" to "Ceuta",
     "ML" to "Melilla"
 )
+
+const val URL_NAGER = "https://date.nager.at"

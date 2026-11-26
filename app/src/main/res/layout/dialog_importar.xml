@@ -34,6 +34,30 @@
     
         </RelativeLayout>
         <RelativeLayout
+            android:id="@+id/importar_comunidad_holder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:paddingTop="@dimen/medium_margin"
+            android:paddingBottom="@dimen/medium_margin">
+    
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/importar_comunidad_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:alpha="0.8"
+                android:text="@string/comunidad_autonoma"
+                android:textSize="@dimen/smaller_text_size" />
+    
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/importar_comunidad"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/importar_comunidad_label"
+                android:textSize="@dimen/bigger_text_size" />
+    
+        </RelativeLayout>
+        <RelativeLayout
             android:id="@+id/importar_tipo_holder"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -83,6 +107,17 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical" />
+
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/importar_origen"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:alpha="0.6"
+            android:background="?attr/selectableItemBackground"
+            android:paddingTop="@dimen/activity_margin"
+            android:paddingBottom="@dimen/small_margin"
+            android:text="@string/datos_de"
+            android:textSize="@dimen/smaller_text_size" />
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

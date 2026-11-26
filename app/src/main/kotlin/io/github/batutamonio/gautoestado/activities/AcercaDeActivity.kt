@@ -5,8 +5,10 @@ import android.os.Bundle
 import io.github.batutamonio.gautoestado.BuildConfig
 import io.github.batutamonio.gautoestado.R
 import io.github.batutamonio.gautoestado.databinding.ActivityAcercaDeBinding
+import io.github.batutamonio.gautoestado.helpers.URL_NAGER
 import org.fossify.commons.activities.FAQActivity
 import org.fossify.commons.extensions.getProperPrimaryColor
+import org.fossify.commons.extensions.launchViewIntent
 import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.APP_FAQ
@@ -28,6 +30,7 @@ class AcercaDeActivity : SimpleActivity() {
         binding.acercaVersionLabel.text = getString(org.fossify.commons.R.string.version_placeholder, BuildConfig.VERSION_NAME)
         binding.acercaVersionPaquete.text = packageName
         binding.acercaFaqHolder.setOnClickListener { abrirFaq() }
+        binding.acercaOrigenHolder.setOnClickListener { launchViewIntent(URL_NAGER) }
     }
 
     override fun onResume() {

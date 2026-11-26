@@ -7,7 +7,6 @@ import android.provider.Settings
 import io.github.batutamonio.gautoestado.R
 import io.github.batutamonio.gautoestado.databinding.ActivityAjustesBinding
 import io.github.batutamonio.gautoestado.extensions.config
-import io.github.batutamonio.gautoestado.helpers.COMUNIDADES
 import io.github.batutamonio.gautoestado.helpers.Planificador
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.toast
@@ -41,11 +40,6 @@ class AjustesActivity : SimpleActivity() {
     private fun configurar() {
         binding.apply {
         ajustesColoresHolder.setOnClickListener { abrirPersonalizarColores() }
-
-        ajustesComunidad.text = COMUNIDADES.firstOrNull { it.first == config.comunidad }?.second ?: getString(R.string.sin_elegir)
-        ajustesComunidadHolder.setOnClickListener {
-            MainActivity.elegirComunidad(this@AjustesActivity) { configurar() }
-        }
 
         ajustesPasadas.isChecked = config.mostrarPasadas
         ajustesPasadasHolder.setOnClickListener {

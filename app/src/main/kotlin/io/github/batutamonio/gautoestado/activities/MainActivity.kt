@@ -319,10 +319,6 @@ class MainActivity : SimpleActivity() {
     }
 
     fun importarFestivos() {
-        if (config.comunidad.isEmpty()) {
-            elegirComunidad(this) { importarFestivos() }
-            return
-        }
         ImportarFestivosDialog(this, datos) { festivos, tipoId ->
             val ahora = System.currentTimeMillis()
             val nuevas = festivos.mapIndexed { i, f ->
