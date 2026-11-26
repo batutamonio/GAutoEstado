@@ -38,7 +38,8 @@ class AjustesActivity : SimpleActivity() {
         ).forEach { it.setTextColor(getProperPrimaryColor()) }
     }
 
-    private fun configurar() = binding.apply {
+    private fun configurar() {
+        binding.apply {
         ajustesColoresHolder.setOnClickListener { abrirPersonalizarColores() }
 
         ajustesComunidad.text = COMUNIDADES.firstOrNull { it.first == config.comunidad }?.second ?: getString(R.string.sin_elegir)
@@ -84,6 +85,7 @@ class AjustesActivity : SimpleActivity() {
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
                 abrir(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName")))
             }
+        }
         }
     }
 
