@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="@dimen/activity_margin">
+
+    <org.fossify.commons.views.MyTextInputLayout
+        android:id="@+id/excepcion_nombre_hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/nombre_opcional">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/excepcion_nombre"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/activity_margin"
+            android:inputType="textCapSentences"
+            android:maxLength="60"
+            android:singleLine="true"
+            android:textCursorDrawable="@null"
+            android:textSize="@dimen/normal_text_size" />
+
+    </org.fossify.commons.views.MyTextInputLayout>
+    <RelativeLayout
+        android:id="@+id/excepcion_fechas_holder"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:paddingTop="@dimen/medium_margin"
+        android:paddingBottom="@dimen/medium_margin">
+
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/excepcion_fechas_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:alpha="0.8"
+            android:text="@string/fechas"
+            android:textSize="@dimen/smaller_text_size" />
+
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/excepcion_fechas"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/excepcion_fechas_label"
+            android:textSize="@dimen/bigger_text_size" />
+
+    </RelativeLayout>
+    <RelativeLayout
+        android:id="@+id/excepcion_tipo_holder"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:paddingTop="@dimen/medium_margin"
+        android:paddingBottom="@dimen/medium_margin">
+
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/excepcion_tipo_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:alpha="0.8"
+            android:text="@string/tipo_de_dia"
+            android:textSize="@dimen/smaller_text_size" />
+
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/excepcion_tipo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/excepcion_tipo_label"
+            android:textSize="@dimen/bigger_text_size" />
+
+    </RelativeLayout>
+    <RelativeLayout
+        android:id="@+id/excepcion_categoria_holder"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:paddingTop="@dimen/medium_margin"
+        android:paddingBottom="@dimen/medium_margin">
+
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/excepcion_categoria_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:alpha="0.8"
+            android:text="@string/categoria"
+            android:textSize="@dimen/smaller_text_size" />
+
+        <ImageView
+            android:id="@+id/excepcion_categoria_color"
+            android:layout_width="@dimen/activity_margin"
+            android:layout_height="@dimen/activity_margin"
+            android:layout_below="@+id/excepcion_categoria_label"
+            android:layout_marginTop="@dimen/small_margin"
+            android:layout_marginEnd="@dimen/medium_margin"
+            android:importantForAccessibility="no"
+            android:src="@drawable/circulo" />
+
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/excepcion_categoria"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/excepcion_categoria_label"
+            android:layout_toEndOf="@+id/excepcion_categoria_color"
+            android:textSize="@dimen/bigger_text_size" />
+
+    </RelativeLayout>
+</LinearLayout>

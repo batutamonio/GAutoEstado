@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GAutoEstado</string>
+    <string name="app_launcher_name">GAutoEstado</string>
+
+    <!-- Modos -->
+    <string name="modo">Modo</string>
+    <string name="modo_normal">Normal</string>
+    <string name="modo_vibracion">Vibración</string>
+    <string name="modo_silencio">Silencio</string>
+
+    <!-- Pantalla principal -->
+    <string name="semana">Semana</string>
+    <string name="tipos">Tipos</string>
+    <string name="excepciones">Excepciones</string>
+    <string name="categorias">Categorías</string>
+    <string name="buscar_excepciones">Buscar excepciones</string>
+    <string name="programacion_activa">Programación activa</string>
+    <string name="programacion_en_pausa">Programación en pausa</string>
+    <string name="sin_tramos_programados">No hay ningún tramo programado</string>
+    <!-- Ejemplo: «Ahora: Silencio hasta las 14:00 · hoy: Laborable» -->
+    <string name="ahora_linea">Ahora: %1$s%2$s · hoy: %3$s</string>
+    <string name="hasta_texto">hasta %1$s</string>
+    <string name="hasta_hoy">las %1$s</string>
+    <string name="hasta_manana">mañana a las %1$s</string>
+    <string name="hasta_dia">el %1$s a las %2$s</string>
+    <string name="hasta_fecha">el %1$s a las %2$s</string>
+
+    <!-- Tipos y tramos -->
+    <string name="tipo_laborable">Laborable</string>
+    <string name="tipo_dia_libre">Día libre</string>
+    <string name="tipo_de_dia">Tipo de día</string>
+    <string name="tipo_desconocido">Tipo borrado</string>
+    <string name="nuevo_tipo">Nuevo tipo de día</string>
+    <string name="duplicar">Duplicar</string>
+    <string name="duplicar_tipo">Duplicar tipo</string>
+    <string name="copia_de">%1$s (copia)</string>
+    <string name="tipo_repetido">Ya existe un tipo con ese nombre</string>
+    <string name="sin_usar">Sin usar</string>
+    <string name="sin_tramos_resumen">Sin tramos: sigue el anterior</string>
+    <string name="tipo_sin_tramos">Sin tramos. Los días de este tipo siguen el último tramo anterior</string>
+    <string name="anadir_tramo">Añadir tramo</string>
+    <string name="nuevo_tramo">Nuevo tramo</string>
+    <string name="editar_tramo">Editar tramo</string>
+    <string name="hora_de_inicio">Hora de inicio</string>
+    <string name="tramo_repetido">Ya hay un tramo a las %1$s en este tipo</string>
+    <string name="no_borrar_unico_tipo">No se puede borrar el único tipo de día.</string>
+    <string name="no_borrar_tipo_en_uso">«%1$s» se usa en %2$s. Asígnales otro tipo antes de borrarlo.</string>
+    <string name="borrar_tipo_pregunta">¿Borrar el tipo «%1$s»?</string>
+    <string name="y_separador">" y "</string>
+
+    <!-- Excepciones -->
+    <string name="anadir_vacaciones">Añadir vacaciones</string>
+    <string name="nueva_excepcion">Nuevas vacaciones</string>
+    <string name="editar_excepcion">Editar excepción</string>
+    <string name="nombre">Nombre</string>
+    <string name="nombre_opcional">Nombre (opcional)</string>
+    <string name="fechas">Fechas</string>
+    <string name="fechas_y_dias">%1$s (%2$s)</string>
+    <string name="selecciona_fechas">Selecciona fechas</string>
+    <string name="categoria">Categoría</string>
+    <string name="sin_excepciones">No hay excepciones</string>
+    <string name="sin_excepciones_proximas">No hay excepciones próximas</string>
+    <string name="sin_resultados">No hay excepciones que coincidan con la búsqueda</string>
+
+    <!-- Categorías -->
+    <string name="categoria_oficial">Oficial</string>
+    <string name="categoria_vacaciones">Vacaciones</string>
+    <string name="categoria_empresa">Festivo de empresa</string>
+    <string name="categoria_otra">Otra</string>
+    <string name="categoria_sistema">Se asigna sola a los festivos importados</string>
+    <string name="nueva_categoria">Nueva categoría</string>
+    <string name="editar_categoria">Editar categoría</string>
+    <string name="categoria_repetida">Ya existe una categoría con ese nombre</string>
+    <string name="color">Color</string>
+    <string name="color_numero">Color %1$d</string>
+    <string name="no_borrar_categoria_en_uso">«%1$s» se usa en %2$s. Cámbiales la categoría antes de borrarla.</string>
+    <string name="borrar_categoria_pregunta">¿Borrar la categoría «%1$s»?</string>
+
+    <!-- Importar festivos -->
+    <string name="importar_festivos">Importar festivos</string>
+    <string name="importar">Importar</string>
+    <string name="anio">Año</string>
+    <string name="se_comportan_como">Se comportan como</string>
+    <string name="seleccionar_todo">Seleccionar todo</string>
+    <string name="descargando_festivos">Descargando festivos de %1$d…</string>
+    <string name="error_descarga_festivos">No se pudieron descargar los festivos. Comprueba la conexión e inténtalo de nuevo.</string>
+    <string name="sin_festivos_anio">No hay festivos disponibles para %1$d.</string>
+    <string name="ya_ha_pasado">Ya ha pasado</string>
+    <string name="ya_tienes_excepcion">Ya tienes una excepción ese día</string>
+    <string name="ese_dia_ya_es">Ese día ya es %1$s</string>
+    <string name="ningun_festivo_marcado">No has marcado ningún festivo</string>
+    <string name="comunidad_autonoma">Comunidad autónoma</string>
+    <string name="sin_elegir">Sin elegir</string>
+
+    <!-- Ajustes -->
+    <string name="mostrar_pasadas">Mostrar excepciones pasadas</string>
+    <string name="avisar_cambio">Avisar al cambiar de modo</string>
+    <string name="permisos">Permisos</string>
+    <string name="permiso_no_molestar">Acceso a «No molestar»</string>
+    <string name="permiso_alarmas">Alarmas exactas</string>
+    <string name="concedido">Concedido</string>
+    <string name="sin_conceder">Sin conceder: pulsa para concederlo</string>
+    <string name="sin_permiso_notificaciones">Sin permiso para mostrar notificaciones</string>
+    <string name="no_se_pudo_abrir_ajuste">No se pudo abrir el ajuste de Android</string>
+
+    <!-- Permisos al activar -->
+    <string name="faltan_permisos_texto">Para cambiar el modo a su hora, GAutoEstado necesita %1$s. Te llevaré al ajuste de Android para concederlo.</string>
+    <string name="permiso_no_molestar_frase">el acceso a «No molestar»</string>
+    <string name="permiso_alarmas_frase">las alarmas exactas</string>
+    <string name="ir_a_ajustes">Ir a ajustes</string>
+    <string name="falta_permiso">Falta un permiso: la programación sigue apagada</string>
+    <string name="programacion_desactivada_permiso">Programación desactivada: falta un permiso</string>
+
+    <!-- Notificación -->
+    <string name="canal_cambios">Cambios de modo</string>
+    <string name="notificacion_modo">Modo %1$s</string>
+    <string name="notificacion_hasta">Hasta %1$s</string>
+
+    <!-- Acerca de -->
+    <string name="faq_1_titulo">¿Por qué no cambia el modo a su hora?</string>
+    <string name="faq_1_texto">Comprueba en Ajustes que los permisos «No molestar» y «Alarmas exactas» están concedidos y que la programación está activa. Si cambias el modo a mano, la app lo respeta hasta el siguiente tramo.</string>
+    <string name="faq_2_titulo">¿Qué pasa con el modo antes del primer tramo del día?</string>
+    <string name="faq_2_texto">Sigue el último tramo anterior, aunque sea de días atrás. Lo mismo ocurre en los días sin tramos.</string>
+
+    <!-- Días -->
+    <string-array name="dias_semana">
+        <item>Lunes</item>
+        <item>Martes</item>
+        <item>Miércoles</item>
+        <item>Jueves</item>
+        <item>Viernes</item>
+        <item>Sábado</item>
+        <item>Domingo</item>
+    </string-array>
+    <string-array name="letras_semana">
+        <item>L</item>
+        <item>M</item>
+        <item>X</item>
+        <item>J</item>
+        <item>V</item>
+        <item>S</item>
+        <item>D</item>
+    </string-array>
+
+    <plurals name="dias">
+        <item quantity="one">%d día</item>
+        <item quantity="other">%d días</item>
+    </plurals>
+    <plurals name="excepciones_corto">
+        <item quantity="one">%d exc.</item>
+        <item quantity="other">%d exc.</item>
+    </plurals>
+    <plurals name="excepciones_largo">
+        <item quantity="one">%d excepción</item>
+        <item quantity="other">%d excepciones</item>
+    </plurals>
+    <plurals name="pasadas_ocultas">
+        <item quantity="one">%d excepción pasada oculta. Puedes mostrarla en Ajustes.</item>
+        <item quantity="other">%d excepciones pasadas ocultas. Puedes mostrarlas en Ajustes.</item>
+    </plurals>
+    <plurals name="borrar_excepciones">
+        <item quantity="one">¿Borrar esta excepción?</item>
+        <item quantity="other">¿Borrar %d excepciones?</item>
+    </plurals>
+    <plurals name="borrar_tramos">
+        <item quantity="one">¿Borrar este tramo?</item>
+        <item quantity="other">¿Borrar %d tramos?</item>
+    </plurals>
+    <plurals name="festivos_importados">
+        <item quantity="one">%d festivo importado</item>
+        <item quantity="other">%d festivos importados</item>
+    </plurals>
+</resources>

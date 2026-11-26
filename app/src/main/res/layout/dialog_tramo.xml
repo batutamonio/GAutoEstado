@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="@dimen/activity_margin">
+
+    <RelativeLayout
+        android:id="@+id/tramo_hora_holder"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:paddingTop="@dimen/medium_margin"
+        android:paddingBottom="@dimen/medium_margin">
+
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/tramo_hora_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:alpha="0.8"
+            android:text="@string/hora_de_inicio"
+            android:textSize="@dimen/smaller_text_size" />
+
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/tramo_hora"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tramo_hora_label"
+            android:textSize="@dimen/bigger_text_size" />
+
+    </RelativeLayout>
+
+    <org.fossify.commons.views.MyTextView
+        android:id="@+id/tramo_modo_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/activity_margin"
+        android:alpha="0.8"
+        android:text="@string/modo"
+        android:textSize="@dimen/smaller_text_size" />
+
+    <RadioGroup
+        android:id="@+id/tramo_modos"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <org.fossify.commons.views.MyCompatRadioButton
+            android:id="@+id/tramo_modo_normal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/normal_icon_size"
+            android:text="@string/modo_normal" />
+
+        <org.fossify.commons.views.MyCompatRadioButton
+            android:id="@+id/tramo_modo_vibracion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/normal_icon_size"
+            android:text="@string/modo_vibracion" />
+
+        <org.fossify.commons.views.MyCompatRadioButton
+            android:id="@+id/tramo_modo_silencio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/normal_icon_size"
+            android:text="@string/modo_silencio" />
+
+    </RadioGroup>
+</LinearLayout>

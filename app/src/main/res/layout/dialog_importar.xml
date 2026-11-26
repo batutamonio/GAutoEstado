@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/activity_margin">
+
+        <RelativeLayout
+            android:id="@+id/importar_anio_holder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:paddingTop="@dimen/medium_margin"
+            android:paddingBottom="@dimen/medium_margin">
+    
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/importar_anio_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:alpha="0.8"
+                android:text="@string/anio"
+                android:textSize="@dimen/smaller_text_size" />
+    
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/importar_anio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/importar_anio_label"
+                android:textSize="@dimen/bigger_text_size" />
+    
+        </RelativeLayout>
+        <RelativeLayout
+            android:id="@+id/importar_tipo_holder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:paddingTop="@dimen/medium_margin"
+            android:paddingBottom="@dimen/medium_margin">
+    
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/importar_tipo_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:alpha="0.8"
+                android:text="@string/se_comportan_como"
+                android:textSize="@dimen/smaller_text_size" />
+    
+            <org.fossify.commons.views.MyTextView
+                android:id="@+id/importar_tipo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/importar_tipo_label"
+                android:textSize="@dimen/bigger_text_size" />
+    
+        </RelativeLayout>
+
+        <org.fossify.commons.views.MyTextView
+            android:id="@+id/importar_estado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:alpha="0.8"
+            android:paddingTop="@dimen/activity_margin"
+            android:paddingBottom="@dimen/activity_margin"
+            android:textSize="@dimen/normal_text_size" />
+
+        <TextView
+            android:id="@+id/importar_todo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:background="@drawable/ripple_all_corners"
+            android:padding="@dimen/medium_margin"
+            android:text="@string/seleccionar_todo"
+            android:textSize="@dimen/normal_text_size"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/importar_lista"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
