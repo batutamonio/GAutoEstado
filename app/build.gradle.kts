@@ -6,14 +6,6 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
-// La firma se lee de las variables de entorno que prepara el workflow de GitHub
-fun hasSigningVars(): Boolean {
-    return providers.environmentVariable("SIGNING_KEY_ALIAS").orNull != null
-            && providers.environmentVariable("SIGNING_KEY_PASSWORD").orNull != null
-            && providers.environmentVariable("SIGNING_STORE_FILE").orNull != null
-            && providers.environmentVariable("SIGNING_STORE_PASSWORD").orNull != null
-}
-
 base {
     val versionCode = project.property("VERSION_CODE").toString().toInt()
     archivesName = "gautoestado-$versionCode"
@@ -34,16 +26,13 @@ android {
         }
     }
 
+    // Clave fija incluida en el proyecto: no hacen falta secretos en GitHub
     signingConfigs {
-        if (hasSigningVars()) {
-            register("release") {
-                keyAlias = providers.environmentVariable("SIGNING_KEY_ALIAS").get()
-                keyPassword = providers.environmentVariable("SIGNING_KEY_PASSWORD").get()
-                storeFile = file(providers.environmentVariable("SIGNING_STORE_FILE").get())
-                storePassword = providers.environmentVariable("SIGNING_STORE_PASSWORD").get()
-            }
-        } else {
-            logger.warn("Aviso: no hay datos de firma. El APK saldrá sin firmar.")
+        register("release") {
+            storeFile = file("firma.p12")
+            storePassword = "gautoestado"
+            keyAlias = "gautoestado"
+            keyPassword = "gautoestado"
         }
     }
 
@@ -59,9 +48,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            if (hasSigningVars()) {
-                signingConfig = signingConfigs.getByName("release")
-            }
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 
