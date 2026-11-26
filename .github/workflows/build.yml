@@ -26,72 +26,6 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Preparar y comprobar la clave de firma
-        env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          ALIAS_SECRETO: ${{ secrets.SIGNING_KEY_ALIAS }}
-          CLAVE_SECRETO: ${{ secrets.SIGNING_KEY_PASSWORD }}
-          ALMACEN_SECRETO: ${{ secrets.SIGNING_STORE_PASSWORD }}
-        run: |
-          KS="$RUNNER_TEMP/app.keystore"
-          if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::error::Falta el secreto KEYSTORE_BASE64"
-            exit 1
-          fi
-          echo "$KEYSTORE_BASE64" | tr -d ' \r\n' | base64 -d > "$KS"
-
-          # Quitar espacios y saltos de línea que se cuelan al pegar
-          ALIAS=$(printf '%s' "$ALIAS_SECRETO" | tr -d '\r\n' | xargs)
-          CLAVE=$(printf '%s' "$CLAVE_SECRETO" | tr -d '\r\n')
-          ALMACEN=$(printf '%s' "$ALMACEN_SECRETO" | tr -d '\r\n')
-
-          if ! keytool -list -keystore "$KS" -storepass "$ALMACEN" > "$RUNNER_TEMP/lista.txt" 2>&1; then
-            echo "::error::No se puede abrir el keystore: SIGNING_STORE_PASSWORD no es correcta o KEYSTORE_BASE64 está mal copiado"
-            exit 1
-          fi
-          ALIAS_KS=$(grep -E 'PrivateKeyEntry' "$RUNNER_TEMP/lista.txt" | cut -d, -f1)
-          echo "Alias que contiene el keystore:"
-          echo "$ALIAS_KS"
-
-          # Elegir el alias: el del secreto sin distinguir mayúsculas, o el único que haya
-          ELEGIDO=$(echo "$ALIAS_KS" | grep -ixF -- "$ALIAS" | head -1 || true)
-          if [ -z "$ELEGIDO" ] && [ "$(echo "$ALIAS_KS" | grep -c .)" = "1" ]; then
-            ELEGIDO="$ALIAS_KS"
-            echo "::warning::El alias del secreto no está en el keystore; uso el único que hay"
-          fi
-          if [ -z "$ELEGIDO" ]; then
-            echo "::error::El alias de SIGNING_KEY_ALIAS no está en el keystore (mira la lista de arriba)"
-            exit 1
-          fi
-
-          probar() {
-            rm -f "$RUNNER_TEMP/prueba.p12"
-            keytool -importkeystore -srckeystore "$KS" -srcstorepass "$ALMACEN" \
-              -srcalias "$ELEGIDO" -srckeypass "$1" \
-              -destkeystore "$RUNNER_TEMP/prueba.p12" -deststoretype PKCS12 \
-              -deststorepass prueba123 -destkeypass prueba123 -noprompt > /dev/null 2>&1
-          }
-          # En keystores PKCS12 la clave usa la contraseña del almacén: se prueba primero
-          if probar "$ALMACEN"; then
-            FINAL="$ALMACEN"
-          elif probar "$CLAVE"; then
-            FINAL="$CLAVE"
-          else
-            echo "::error::Ni SIGNING_KEY_PASSWORD ni SIGNING_STORE_PASSWORD abren la clave"
-            exit 1
-          fi
-          rm -f "$RUNNER_TEMP/prueba.p12" "$RUNNER_TEMP/lista.txt"
-          echo "Clave de firma comprobada"
-
-          echo "::add-mask::$FINAL"
-          echo "::add-mask::$ALMACEN"
-          {
-            echo "SIGNING_STORE_FILE=$KS"
-            echo "SIGNING_KEY_ALIAS=$ELEGIDO"
-            echo "SIGNING_KEY_PASSWORD=$FINAL"
-            echo "SIGNING_STORE_PASSWORD=$ALMACEN"
-          } >> "$GITHUB_ENV"
-
       - name: Compilar
         run: |
           BASE_VERSION=$(grep '^VERSION_NAME=' gradle.properties | cut -d= -f2)
@@ -99,10 +33,6 @@ jobs:
           ./gradlew assembleRelease --no-daemon \
             -PVERSION_CODE=${{ github.run_number }} \
             -PVERSION_NAME="${BASE_VERSION}-${{ github.run_number }}"
-
-      - name: Borrar la clave del servidor
-        if: always()
-        run: rm -f "$RUNNER_TEMP/app.keystore"
 
       - name: Publicar en Releases
         env:
