@@ -36,7 +36,6 @@ import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.updateBottomTabItemColors
 import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.extensions.viewBinding
-import org.fossify.commons.models.FAQItem
 import org.fossify.commons.models.RadioItem
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -260,11 +259,7 @@ class MainActivity : SimpleActivity() {
     }
 
     private fun abrirAcercaDe() {
-        val faq = arrayListOf(
-            FAQItem(R.string.faq_1_titulo, R.string.faq_1_texto),
-            FAQItem(R.string.faq_2_titulo, R.string.faq_2_texto)
-        )
-        startAboutActivity(R.string.app_name, 0L, BuildConfig.VERSION_NAME, faq, true)
+        startActivity(Intent(this, AcercaDeActivity::class.java))
     }
 
     // ---------- Acciones de las pestañas ----------

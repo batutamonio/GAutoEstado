@@ -118,6 +118,8 @@
     <string name="notificacion_hasta">Hasta %1$s</string>
 
     <!-- Acerca de -->
+    <string name="contacto">Contacto</string>
+    <string name="contacto_texto">Pregúntale a Guzman 🙃</string>
     <string name="faq_1_titulo">¿Por qué no cambia el modo a su hora?</string>
     <string name="faq_1_texto">Comprueba en Ajustes que los permisos «No molestar» y «Alarmas exactas» están concedidos y que la programación está activa. Si cambias el modo a mano, la app lo respeta hasta el siguiente tramo.</string>
     <string name="faq_2_titulo">¿Qué pasa con el modo antes del primer tramo del día?</string>
