@@ -25,7 +25,7 @@ class AcercaDeActivity : SimpleActivity() {
         setupEdgeToEdge(padBottomSystem = listOf(binding.acercaScroll))
         setupMaterialScrollListener(binding.acercaScroll, binding.acercaAppbar)
 
-        binding.acercaVersionLabel.text = getString(R.string.version_placeholder, BuildConfig.VERSION_NAME)
+        binding.acercaVersionLabel.text = getString(org.fossify.commons.R.string.version_placeholder, BuildConfig.VERSION_NAME)
         binding.acercaVersionPaquete.text = packageName
         binding.acercaFaqHolder.setOnClickListener { abrirFaq() }
     }
