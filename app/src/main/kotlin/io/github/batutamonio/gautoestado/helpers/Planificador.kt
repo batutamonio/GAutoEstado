@@ -111,17 +111,33 @@ object Planificador {
 
     // ---------- Acciones ----------
 
-    /** Pone el modo de sonido. Devuelve false si Android no lo permite (falta «No molestar»). */
+    /**
+     * Pone el modo de sonido. Devuelve false si Android no lo permite (falta «No molestar»).
+     * Al poner silencio, Android suele encender también «No molestar»; por eso, para vibración
+     * y normal, primero se apaga «No molestar» y luego se pone el modo, comprobando que ha quedado.
+     */
     fun aplicarModo(context: Context, modo: Int): Boolean {
         val audio = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val ringer = when (modo) {
             MODO_SILENCIO -> AudioManager.RINGER_MODE_SILENT
             MODO_VIBRACION -> AudioManager.RINGER_MODE_VIBRATE
             else -> AudioManager.RINGER_MODE_NORMAL
         }
         return try {
-            audio.ringerMode = ringer
-            true
+            for (intento in 1..2) {
+                if (modo != MODO_SILENCIO &&
+                    nm.currentInterruptionFilter != NotificationManager.INTERRUPTION_FILTER_ALL
+                ) {
+                    nm.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_ALL)
+                }
+                audio.ringerMode = ringer
+                if (audio.ringerMode == ringer) return true
+                // Android aplica algunos cambios con un pequeño retraso: se espera y se reintenta una vez
+                Thread.sleep(500)
+                if (audio.ringerMode == ringer) return true
+            }
+            false
         } catch (e: SecurityException) {
             false
         }
