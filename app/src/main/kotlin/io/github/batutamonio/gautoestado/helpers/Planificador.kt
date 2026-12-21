@@ -112,9 +112,19 @@ object Planificador {
     // ---------- Acciones ----------
 
     /**
-     * Pone el modo de sonido. Devuelve false si Android no lo permite (falta «No molestar»).
-     * Al poner silencio, Android suele encender también «No molestar»; por eso, para vibración
-     * y normal, primero se apaga «No molestar» y luego se pone el modo, comprobando que ha quedado.
+     * Pone el modo de sonido, venga de donde venga. Devuelve false si Android no lo permite.
+     *
+     * Cómo se comporta Android (y por qué se hace así):
+     * - Al poner silencio, Android enciende también «No molestar». Si no se apaga, al volver a
+     *   vibración o normal el móvil sigue callado.
+     * - Si se pide silencio estando en vibración, Android enciende «No molestar» pero se queda
+     *   en vibración por dentro. Por eso el silencio se pone siempre pasando antes por normal.
+     *
+     * Así las seis transiciones siguen el mismo camino:
+     * - Normal:    apagar «No molestar» → normal.
+     * - Vibración: apagar «No molestar» → vibración.
+     * - Silencio:  apagar «No molestar» → normal → silencio.
+     * Al final se comprueba que ha quedado el modo pedido y, si no, se repite una vez.
      */
     fun aplicarModo(context: Context, modo: Int): Boolean {
         val audio = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
@@ -125,21 +135,30 @@ object Planificador {
             else -> AudioManager.RINGER_MODE_NORMAL
         }
         return try {
-            for (intento in 1..2) {
-                if (modo != MODO_SILENCIO &&
-                    nm.currentInterruptionFilter != NotificationManager.INTERRUPTION_FILTER_ALL
-                ) {
+            repeat(2) {
+                if (nm.currentInterruptionFilter != NotificationManager.INTERRUPTION_FILTER_ALL) {
                     nm.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_ALL)
+                    esperar()
+                }
+                if (ringer == AudioManager.RINGER_MODE_SILENT && audio.ringerMode != AudioManager.RINGER_MODE_NORMAL) {
+                    audio.ringerMode = AudioManager.RINGER_MODE_NORMAL
+                    esperar()
                 }
                 audio.ringerMode = ringer
-                if (audio.ringerMode == ringer) return true
-                // Android aplica algunos cambios con un pequeño retraso: se espera y se reintenta una vez
-                Thread.sleep(500)
+                esperar()
                 if (audio.ringerMode == ringer) return true
             }
             false
         } catch (e: SecurityException) {
             false
+        }
+    }
+
+    // Android aplica algunos cambios de sonido con un pequeño retraso
+    private fun esperar() {
+        try {
+            Thread.sleep(300)
+        } catch (ignorada: InterruptedException) {
         }
     }
 
